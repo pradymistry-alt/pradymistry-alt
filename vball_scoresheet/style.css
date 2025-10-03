@@ -1,0 +1,74 @@
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #f0f2f5;
+    padding: 10px;
+    margin: 0;
+}
+
+#app {
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* --- General & Setup Styles --- */
+h1, h2, h3 { text-align: center; color: #1c1e21; }
+form, #lineup-screen { display: flex; flex-direction: column; }
+label { font-weight: bold; margin-top: 15px; margin-bottom: 5px; color: #606770; }
+input[type="text"], input[type="number"], select { padding: 12px; border: 1px solid #dddfe2; border-radius: 6px; font-size: 16px; }
+button { background-color: #1877f2; color: white; font-size: 18px; font-weight: bold; padding: 14px; border: none; border-radius: 6px; margin-top: 25px; cursor: pointer; }
+button:hover { background-color: #166fe5; }
+button:disabled { background-color: #9dbef2; cursor: not-allowed; }
+.libero-btn { background-color: #f0b800; }
+.libero-btn:hover { background-color: #d8a400; }
+
+/* --- Lineup Screen Styles --- */
+.lineup-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 20px; }
+.position { display: flex; flex-direction: column; align-items: center; background-color: #f0f2f5; padding: 10px; border-radius: 6px; }
+.libero-section { display: flex; align-items: center; justify-content: center; margin-top: 20px; gap: 10px; }
+.libero-input { width: 80px; padding: 10px; text-align: center; font-size: 18px; }
+
+/* --- REDESIGNED SCORING SCREEN STYLES --- */
+.main-scoreboard { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #ccc; padding-bottom: 10px; margin-bottom: 15px; }
+.team-info { text-align: center; width: 30%; }
+.score-display { font-size: 60px; font-weight: bold; margin: 0; }
+.main-content-grid { display: grid; grid-template-columns: 3fr 1fr; gap: 20px; }
+.scoresheet-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.team-column { border: 1px solid #ddd; padding: 10px; border-radius: 6px; }
+.live-lineup-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-bottom: 10px; }
+.live-position { background-color: #f0f2f5; border-radius: 4px; padding: 8px; font-size: 16px; font-weight: bold; text-align: center; position: relative; }
+.serving-player { border: 3px solid #1877f2; background-color: #dbeafe; }
+
+/* NEW TRIANGLE LOGIC */
+.serving-player.is-libero::after {
+    content: '▲';
+    color: #1877f2;
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 16px;
+}
+
+.running-score { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; margin-bottom: 10px; }
+.score-point { border: 1px solid #eee; text-align: center; padding: 5px; border-radius: 3px; }
+.score-point.slashed { text-decoration: line-through; background-color: #e9eaec; }
+h4 { margin-top: 15px; margin-bottom: 5px; text-align: center; color: #606770; border-bottom: 1px solid #eee; padding-bottom: 5px; }
+.subs-timeouts { display: flex; flex-direction: column; gap: 5px; }
+.sub-log { font-family: monospace; font-size: 14px; text-align: center; min-height: 50px; }
+.timeout-box { border: 1px solid #ccc; padding: 8px; text-align: center; border-radius: 4px; font-family: monospace; }
+.results-log-area { border: 1px solid #ddd; padding: 10px; border-radius: 6px; }
+#set-results-log { font-family: monospace; }
+.sanctions-log-area { border: 1px solid #ddd; border-radius: 6px; padding: 10px; margin-top: 20px; min-height: 80px; grid-column: 1 / -1; }
+.action-buttons { display: grid; grid-template-columns: repeat(9, 1fr); gap: 10px; margin-top: 20px; grid-column: 1 / -1; }
+.action-buttons button { margin-top: 0; }
+
+/* --- MODAL STYLES --- */
+.modal-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.6); display: flex; justify-content: center; align-items: center; z-index: 1000; }
+.modal-content { background-color: white; padding: 30px; border-radius: 8px; width: 90%; max-width: 400px; }
+.modal-content form { margin-top: 0; }
+.modal-buttons { display: flex; gap: 10px; margin-top: 20px; }

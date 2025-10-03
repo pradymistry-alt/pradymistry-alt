@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Volleyball Scoresheet</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <form id="match-setup-form">
+            <h1>New Match Setup</h1>
+            <label for="competition-name">Competition Name:</label>
+            <input type="text" id="competition-name" required>
+            <label for="team-a-name">Team A Name:</label>
+            <input type="text" id="team-a-name" required>
+            <label for="team-b-name">Team B Name:</label>
+            <input type="text" id="team-b-name" required>
+            <button type="submit">Set Lineups</button>
+        </form>
+        <div id="lineup-screen" style="display: none;">
+            <h1 id="lineup-title">Set Team A Lineup</h1>
+            <div class="lineup-grid">
+                <div class="position"><label>I</label><input type="number" id="pos1"></div>
+                <div class="position"><label>VI</label><input type="number" id="pos6"></div>
+                <div class="position"><label>V</label><input type="number" id="pos5"></div>
+                <div class="position"><label>II</label><input type="number" id="pos2"></div>
+                <div class="position"><label>III</label><input type="number" id="pos3"></div>
+                <div class="position"><label>IV</label><input type="number" id="pos4"></div>
+            </div>
+            <div class="libero-section">
+                <label for="libero-1-input">Libero 1 #:</label>
+                <input type="number" id="libero-1-input" class="libero-input">
+                <label for="libero-2-input">Libero 2 #:</label>
+                <input type="number" id="libero-2-input" class="libero-input">
+            </div>
+            <button id="confirm-lineup-btn">Confirm Lineup</button>
+        </div>
+
+        <div id="scoring-screen" style="display: none;">
+            <div class="main-scoreboard">
+                <div class="team-info"><h2 id="score-team-a-name">Team A</h2><p class="score-display" id="team-a-score">0</p></div>
+                <div class="match-info"><h3 id="set-number">Set 1</h3></div>
+                <div class="team-info"><h2 id="score-team-b-name">Team B</h2><p class="score-display" id="team-b-score">0</p></div>
+            </div>
+            <div class="main-content-grid">
+                <div class="scoresheet-grid">
+                    <div class="team-column">
+                        <div class="live-lineup-grid" id="live-lineup-a"></div>
+                        <div class="running-score" id="running-score-a"></div>
+                        <div class="subs-timeouts">
+                            <h4>Substitutions</h4><div class="sub-log" id="sub-log-a"></div>
+                            <h4>Timeouts</h4>
+                            <div class="timeout-box" id="timeout-a-1">T1: --:--</div>
+                            <div class="timeout-box" id="timeout-a-2">T2: --:--</div>
+                        </div>
+                    </div>
+                    <div class="team-column">
+                        <div class="live-lineup-grid" id="live-lineup-b"></div>
+                        <div class="running-score" id="running-score-b"></div>
+                        <div class="subs-timeouts">
+                            <h4>Substitutions</h4><div class="sub-log" id="sub-log-b"></div>
+                            <h4>Timeouts</h4>
+                            <div class="timeout-box" id="timeout-b-1">T1: --:--</div>
+                            <div class="timeout-box" id="timeout-b-2">T2: --:--</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="results-log-area">
+                    <h4>Set Results</h4>
+                    <div id="set-results-log"></div>
+                </div>
+            </div>
+            <div class="sanctions-log-area"><h4>Sanctions</h4><div id="sanctions-log"></div></div>
+            <div class="action-buttons">
+                <button id="add-point-a">+1 Team A</button>
+                <button id="sub-a">Sub A</button>
+                <button id="libero-sub-a" class="libero-btn">Libero Sub A</button>
+                <button id="timeout-a">Timeout A</button>
+                <button id="sanction-btn">Sanction</button>
+                <button id="timeout-b">Timeout B</button>
+                <button id="libero-sub-b" class="libero-btn">Libero Sub B</button>
+                <button id="sub-b">Sub B</button>
+                <button id="add-point-b">+1 Team B</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="sub-modal" class="modal-container" style="display: none;">
+        <div class="modal-content">
+            <h3 id="sub-modal-title">Substitution</h3>
+            <form id="sub-form">
+                <label for="player-out">Player Out:</label><input type="number" id="player-out" required>
+                <label for="player-in">Player In:</label><input type="number" id="player-in" required>
+                <div class="modal-buttons"><button type="submit">Confirm</button><button type="button" class="cancel-btn">Cancel</button></div>
+            </form>
+        </div>
+    </div>
+    <div id="libero-sub-modal" class="modal-container" style="display: none;">
+        <div class="modal-content">
+            <h3 id="libero-sub-modal-title">Libero Replacement</h3>
+            <form id="libero-sub-form">
+                <p>Enter number of player the Libero is replacing OR being replaced by.</p>
+                <label for="regular-player">Player #:</label><input type="number" id="regular-player" required>
+                <div class="modal-buttons"><button type="submit">Confirm</button><button type="button" class="cancel-btn">Cancel</button></div>
+            </form>
+        </div>
+    </div>
+    <div id="sanction-modal" class="modal-container" style="display: none;">
+        <div class="modal-content">
+            <h3>Record Sanction</h3>
+            <form id="sanction-form">
+                <label for="sanction-team">Team:</label><select id="sanction-team"><option id="sanction-team-a"></option><option id="sanction-team-b"></option></select>
+                <label for="sanction-player">Player/Coach #:</label><input type="number" id="sanction-player" required>
+                <label for="sanction-type">Type:</label>
+                <select id="sanction-type">
+                    <option value="W">Warning</option><option value="P">Penalty</option>
+                    <option value="E">Expulsion</option><option value="D">Disqualification</option>
+                </select>
+                <div class="modal-buttons"><button type="submit">Record</button><button type="button" class="cancel-btn">Cancel</button></div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
